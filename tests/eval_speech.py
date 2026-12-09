@@ -8,11 +8,11 @@ standard dependency injection, not a shortcut around the real logic:
 every line of shield/speech.py except the faster-whisper call itself
 runs for real here.
 
-TIER 2 -- the real faster-whisper model. Attempted for real; if it can't
-load (e.g. no network to download weights, as in this sandbox) that is
-reported honestly as SKIPPED with the exact error, not silently passed
-or faked. Run this tier yourself with `python tests/eval_speech.py` on a
-machine with normal internet access to get a real PASS.
+TIER 2 -- the real faster-whisper model on real speech: two synthetic
+text-to-speech calls in tests/fixtures/speech/ (a scripted digital-arrest
+scam and a benign family call). Both the transcript and the verdict are
+checked. SKIPPED only if the model itself cannot load (no network for
+the one-time ~75MB weight download); any wrong result is a FAIL.
 """
 import os
 import sys
@@ -82,6 +82,17 @@ def tier1_wiring_and_robustness():
         raised = True
     results.append(("transcribe() raises TranscriptionError directly", raised))
 
+    # 7. A crash inside the speech backend (corrupt audio, incompatible
+    #    decoder version) must fail closed to UNCERTAIN, not raise.
+    def _crashing_backend(path):
+        raise TypeError("open() got an unexpected keyword argument")
+    try:
+        av = assess_audio(real_audio_path, _model_override=_crashing_backend)
+        ok = av.transcription_failed and av.verdict.level == "UNCERTAIN"
+    except Exception:
+        ok = False
+    results.append(("backend crash -> UNCERTAIN (fails closed)", ok))
+
     for name, ok in results:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
     os.remove(real_audio_path)
@@ -122,25 +133,42 @@ def tier1_endpoint_wiring():
         speech_mod.transcribe = real_transcribe
 
 
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "speech")
+
+
 def tier2_real_model():
-    print("=== TIER 2: real faster-whisper model (requires network to fetch "
-          "weights on first run) ===")
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
-        path = f.name
-    _make_silent_wav(path, seconds=2)
+    """Real speech through the real model, end to end.
+
+    SKIPPED only when the model itself cannot be loaded (no network for the
+    one-time weight download). Once the model loads, a wrong transcript or a
+    wrong verdict is a FAIL. (The previous version fed the model a silent
+    clip, which can only ever produce "no usable text", so it could never
+    pass and never caught a broken model.)
+    """
+    print("=== TIER 2: real faster-whisper model on real speech "
+          "(fixtures: synthetic TTS calls) ===")
+    from shield.speech import _load_model
     try:
-        text = transcribe(path)
-        print(f"  [PASS] real model loaded and ran, transcript: {text!r}")
-        return True
+        _load_model()
     except TranscriptionError as e:
-        print(f"  [SKIPPED] {e}")
-        print("  Reproduce on a machine with normal internet access:")
-        print("    python -c \"from shield.speech import transcribe; "
-              "print(transcribe('your_clip.wav'))\"")
+        print(f"  [SKIPPED] model unavailable: {e}")
         print("  First call downloads ~75MB once, then runs fully offline.")
-        return None  # not a failure of the code -- an environment limitation
-    finally:
-        os.remove(path)
+        return None  # an environment limitation, not a code failure
+
+    cases = [
+        ("scam_call_tts.wav", "HIGH_RISK", ("cbi", "arrest")),
+        ("benign_call_tts.wav", "NO_PATTERN", ("cousin", "lunch")),
+    ]
+    results = []
+    for fname, want, words in cases:
+        av = assess_audio(os.path.join(FIXTURES, fname))
+        heard = (av.transcript or "").lower()
+        ok = (not av.transcription_failed and av.verdict.level == want
+              and all(w in heard for w in words))
+        results.append(ok)
+        print(f"  [{'PASS' if ok else 'FAIL'}] {fname} -> {av.verdict.level} "
+              f"(expected {want}); transcript: {av.transcript!r}")
+    return all(results)
 
 
 if __name__ == "__main__":

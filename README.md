@@ -11,7 +11,7 @@ Most scam detectors output "scam / not scam". Their worst error is the one that 
 Two more design choices a reviewer may not expect:
 
 - **It is built around the coercion sequence, not keywords.** Categories double as *stages* of a digital-arrest call (authority impersonation → false accusation → isolation → money). The streaming assessor reports an **earliness** metric: per the repo's benchmark it raises the alarm at the call's halfway point on average, and at or before the money stage in all 12 benchmark scams.
-- **Silence is a feature.** An always-on guardian that interrupts normal calls gets muted. In ambient mode it stays silent unless a call is a confident, structured scam. `tests/eval_policy.py` reports it interrupting 0.02% of 4,827 real legitimate messages, against 61% for a naive "warn on anything unsure" policy.
+- **Silence is a feature.** An always-on guardian that interrupts normal calls gets muted. In ambient mode it stays silent unless a call is a confident, structured scam. `tests/eval_policy.py` reports it interrupting 0.02% of 4,827 real legitimate messages, against 9.47% for a naive "warn on anything unsure" policy (needs the public UCI SMS set: `python tests/realworld/fetch.py`).
 
 ## Try it (60 seconds)
 
@@ -31,17 +31,17 @@ The output names what the caller is doing (each line traceable to a marker), a M
 
 ## What the repo's own evaluations report
 
-These numbers come from the suites in `tests/` (`python tests/run_all.py` runs the gate). They were written by the project author; rerun them rather than taking this table on trust.
+Rerun on 2026-12-09 (Python 3.12, Windows) from the suites in `tests/`; `python tests/run_all.py` runs the gate (22/22 pass). Older figures in other docs that differ from this table are superseded by it.
 
 | | rules-only | hybrid (deployed) |
 |---|---|---|
-| In-distribution false reassurance (`eval_ml.py`) | 38.1% | **0%** |
-| Out-of-distribution false reassurance (`eval_ood.py`) | 11/14 | **2/14** |
+| In-distribution false reassurance (`eval_ml.py`) | 27.0% | **0%** |
+| Out-of-distribution false reassurance (`eval_ood.py`, 14 hand-written scams) | 10/14 | **0/14** (9 of the 14 are `UNCERTAIN`, not caught outright) |
 | Wrongful accusation (benign flagged HIGH_RISK), both distributions | 0 | **0** |
-| Per-call latency (`loadtest.py`) | n/a | p50 12.9 ms, p99 18 ms |
-| Single-node capacity | n/a | 143 req/s at 100% success |
+| False alarm (HIGH_RISK) on 4,827 real legitimate SMS (`eval_realworld.py`) | n/a | **0.02%** (1 message) |
+| Latency and capacity (`loadtest.py`) | n/a | not rerun; earlier docs report p50 12.9 ms, 143 req/s |
 
-**Known limits, stated by the project itself** ([`MODEL_CARD.md`](MODEL_CARD.md) §5): the deployed model was trained on synthetic templates, so on 5,574 real SMS messages it discriminates only weakly (AUC 0.638) even though it falsely alarms on just 0.02% of 4,827 real legitimate ones. The same method retrained on real data scores 98.1% accuracy on held-out real data, so the gap is training data, not design, but no public dataset of real phone-scam transcripts exists to close it. Two out-of-distribution misses were reported and deliberately left untuned. Speech transcription (`faster-whisper`) is wired and tested with a stand-in transcriber; the real-model path has not been verified in the build sandbox.
+**Known limits, stated by the project itself** ([`MODEL_CARD.md`](MODEL_CARD.md) §5): the deployed model was trained on synthetic templates, so on 5,574 real SMS messages it discriminates only weakly (AUC 0.638) even though it falsely alarms on just 0.02% of 4,827 real legitimate ones. The same method retrained on real data scores 98.1% accuracy on held-out real data, so the gap is training data, not design, but no public dataset of real phone-scam transcripts exists to close it. On real SMS the price of never saying "safe" is visible: 90% of legitimate messages get `UNCERTAIN` rather than a clean pass (ambient mode keeps those silent). Speech input runs end to end with the real `faster-whisper` model: `tests/eval_speech.py` Tier 2 transcribes two synthetic text-to-speech calls (clean English, not real phone audio) and checks both the transcript and the verdict. Real noisy, accented or Hindi/Marathi audio has not been tested.
 
 ## Where things are
 

@@ -87,11 +87,25 @@ def transcribe(audio_path: str, model_size: str = DEFAULT_MODEL_SIZE,
         raise TranscriptionError("Audio file is empty (0 bytes).")
 
     if _model_override is not None:
-        text = _model_override(audio_path)
+        backend = _model_override
     else:
         model = _load_model(model_size)
-        segments, _info = model.transcribe(audio_path, beam_size=1)
-        text = " ".join(seg.text.strip() for seg in segments).strip()
+
+        def backend(path):
+            segments, _info = model.transcribe(path, beam_size=1)
+            return " ".join(seg.text.strip() for seg in segments).strip()
+
+    # Fail closed: any crash inside the decoder or model (a corrupt file,
+    # an incompatible audio-library version) becomes a named
+    # TranscriptionError -> UNCERTAIN, never an unhandled exception.
+    try:
+        text = backend(audio_path) or ""
+    except TranscriptionError:
+        raise
+    except Exception as e:
+        raise TranscriptionError(
+            f"Transcription failed inside the speech backend "
+            f"({type(e).__name__}: {e}).") from e
 
     if len(text.strip()) < MIN_CONFIDENT_CHARS:
         raise TranscriptionError(
