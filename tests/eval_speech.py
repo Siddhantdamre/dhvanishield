@@ -162,7 +162,11 @@ def tier2_real_model():
     results = []
     for fname, want, words in cases:
         av = assess_audio(os.path.join(FIXTURES, fname))
-        heard = (av.transcript or "").lower()
+        # Compare on letters/digits only, so "C.B.I." and "CBI" both count:
+        # Whisper's punctuation varies across CPUs and versions.
+        heard = "".join(c for c in (av.transcript or "").lower()
+                        if c.isalnum() or c.isspace())
+        heard = heard + " " + heard.replace(" ", "")
         ok = (not av.transcription_failed and av.verdict.level == want
               and all(w in heard for w in words))
         results.append(ok)
