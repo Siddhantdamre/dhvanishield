@@ -13,6 +13,21 @@ Two more design choices a reviewer may not expect:
 - **It is built around the coercion sequence, not keywords.** Categories double as *stages* of a digital-arrest call (authority impersonation → false accusation → isolation → money). The streaming assessor reports an **earliness** metric: per the repo's benchmark it raises the alarm at the call's halfway point on average, and at or before the money stage in all 12 benchmark scams.
 - **Silence is a feature.** An always-on guardian that interrupts normal calls gets muted. In ambient mode it stays silent unless a call is a confident, structured scam. `tests/eval_policy.py` reports it interrupting 0.02% of 4,827 real legitimate messages, against 9.47% for a naive "warn on anything unsure" policy (needs the public UCI SMS set: `python tests/realworld/fetch.py`).
 
+## New: the investment-scam guard (rupees saved, on 29 real Indian cases)
+
+Investment and trading scams are about three quarters of India's Rs 22,495 crore cyber-fraud loss in 2025. Digital arrest is under a tenth. They run for weeks in friendly WhatsApp groups, where a chat classifier has little to catch. So `shield/invest.py` checks the **payment** against rules a fake scheme cannot follow:
+
+- IPO money stays blocked in your own account (ASBA).
+- No fee is ever prepaid to withdraw.
+- Individuals cannot be QIBs.
+- Registered brokers collect only through SEBI's `name.brk@valid<bank>` UPI handles.
+
+On 29 reported Indian cases (Rs 72.4 crore, one source URL each), a warning at the withdrawal-fee demand keeps **0.1%** of the money. The payee check at the first payment keeps **51%** (if heeded once) to **94%** (if each payment re-warns), at the survey-based 51% adherence rate. It flags **0 of 4,827** real legitimate SMS. Method, sources and limits: [docs/INVESTMENT.md](docs/INVESTMENT.md).
+
+```bash
+python check.py --invest --payee=rk.traders@okaxis "add 50,000 margin for the IPO allotment"
+```
+
 ## Try it (60 seconds)
 
 ```bash
@@ -31,7 +46,7 @@ The output names what the caller is doing (each line traceable to a marker), a M
 
 ## What the repo's own evaluations report
 
-Rerun on 2026-12-09 (Python 3.12, Windows) from the suites in `tests/`; `python tests/run_all.py` runs the gate (22/22 pass). Older figures in other docs that differ from this table are superseded by it.
+Rerun on 2026-12-09 (Python 3.12, Windows) from the suites in `tests/`; `python tests/run_all.py` runs the gate (23/23 pass on 2026-12-18, including the investment guard). Older figures in other docs that differ from this table are superseded by it.
 
 | | rules-only | hybrid (deployed) |
 |---|---|---|

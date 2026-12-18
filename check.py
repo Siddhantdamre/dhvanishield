@@ -3,6 +3,8 @@
   python check.py "he said he is from CBI and I must transfer money"
   echo "your parcel has drugs, stay on the line" | python check.py
   python check.py --json "..."
+  python check.py --invest --payee=name@okaxis "pay 50,000 for IPO allotment"
+  python check.py --invest --lang=hi "profit nikalne ke liye 15% tax jama karo"
 
 Prints the verdict, the Manipulation Meter, what the caller is doing, and
 the action to take. No server needed; the local model trains in a couple
@@ -35,8 +37,18 @@ def main() -> None:
     as_json = "--json" in sys.argv
     ambient = "--ambient" in sys.argv       # simulate the always-on guardian
     profile = "default"
+    invest = "--invest" in sys.argv     # investment-scam guard (rules + payee check)
+    payee, lang = None, "en"
     args = []
     for a in sys.argv[1:]:
+        if a == "--invest":
+            continue
+        if a.startswith("--payee="):
+            payee = a.split("=", 1)[1]
+            continue
+        if a.startswith("--lang="):
+            lang = a.split("=", 1)[1]
+            continue
         if a in ("--json", "--ambient"):
             continue
         if a.startswith("--profile="):
@@ -47,6 +59,17 @@ def main() -> None:
     if not text:
         print('usage: python check.py [--ambient] [--profile=blind] "transcript"')
         sys.exit(2)
+
+    if invest:
+        from dataclasses import asdict
+        from shield.invest import assess_invest, explain
+        iv = assess_invest(text, payee)
+        if as_json:
+            print(json.dumps({"verdict": iv.level, "findings": [asdict(f) for f in iv.findings],
+                              "payee": iv.payee, "action": iv.action}, ensure_ascii=False, indent=2))
+        else:
+            print("\n" + explain(iv, lang if lang in iv.action else "en") + "\n")
+        return
 
     from shield.training import build_deployed_layer
     layer = build_deployed_layer()

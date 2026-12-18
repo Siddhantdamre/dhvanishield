@@ -7,6 +7,7 @@ gate suite fails. This is the 'does the whole thing still hold?' button.
   python tests/run_all.py --load   # also run the load/latency benchmark
 """
 import io
+import os
 import subprocess
 import sys
 import time
@@ -26,6 +27,7 @@ GATE = [
     ("interaction policy (silence-until-confident)",     ["tests/eval_policy.py"], True),
     ("feedback loop (consent + redaction + flywheel)",   ["tests/eval_feedback.py"], True),
     ("duty-of-care warning receipt (compliance proof)",  ["tests/eval_receipt.py"], True),
+    ("investment-scam guard (hard rules + payee check)", ["tests/eval_invest_rules.py"], True),
     ("scam categoriser (right advice per scenario)",     ["tests/eval_categories.py"], True),
     ("misinformation-rhetoric detector (2nd domain)",    ["tests/eval_misinfo.py"], True),
     ("manipulation-strategy generalization (research)",  ["tests/eval_generalization.py"], True),
@@ -77,6 +79,21 @@ def main():
         print("\n--- output from failed gate suites ---")
         for label, ok, dt, is_gate, out, err in failed_gates:
             print(f"\n### {label}\n{out[-1500:]}\n{err[-800:]}")
+
+    # On GitHub Actions, failures are surfaced where anyone can read them without signing in:
+    # an ::error annotation per failed gate and a step summary table.
+    if os.environ.get("GITHUB_ACTIONS"):
+        for label, ok, dt, is_gate, out, err in failed_gates:
+            tail = (out[-600:] + " " + err[-400:]).replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+            print(f"::error title=gate failed: {label}::{tail}")
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("| suite | result | seconds |\n|---|---|---|\n")
+                for label, ok, dt, *_ in results:
+                    f.write(f"| {label} | {'PASS' if ok else 'FAIL'} | {dt:.1f} |\n")
+                for label, ok, dt, is_gate, out, err in failed_gates:
+                    f.write(f"\n### {label}\n```\n{out[-1500:]}\n{err[-800:]}\n```\n")
 
     sys.exit(1 if failed_gates else 0)
 
