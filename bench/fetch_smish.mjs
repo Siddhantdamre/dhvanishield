@@ -12,7 +12,8 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'tests', 'realwo
 mkdirSync(OUT, { recursive: true });
 
 async function get(url) {
-  const r = await fetch(url);
+  const auth = process.env.GITHUB_TOKEN && url.startsWith('https://api.github.com') ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+  const r = await fetch(url, { headers: auth });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r;
 }

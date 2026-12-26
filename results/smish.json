@@ -1,0 +1,581 @@
+{
+ "dev/main": {
+  "n": 945,
+  "danger": 736,
+  "careful": 124,
+  "none": 85,
+  "dangerRate": 0.7788359788359789,
+  "noneRate": 0.08994708994708994,
+  "byType": {
+   "banking": {
+    "n": 670,
+    "danger": 585,
+    "none": 26
+   },
+   "spam": {
+    "n": 27,
+    "danger": 14,
+    "none": 4
+   },
+   "others": {
+    "n": 124,
+    "danger": 50,
+    "none": 42
+   },
+   "telecom": {
+    "n": 98,
+    "danger": 73,
+    "none": 5
+   },
+   "delivery": {
+    "n": 4,
+    "danger": 3,
+    "none": 1
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 20,
+    "danger": 11,
+    "none": 5
+   }
+  }
+ },
+ "dev/tollfree": {
+  "n": 945,
+  "danger": 656,
+  "careful": 194,
+  "none": 95,
+  "dangerRate": 0.6941798941798942,
+  "noneRate": 0.10052910052910052,
+  "byType": {
+   "banking": {
+    "n": 670,
+    "danger": 576,
+    "none": 28
+   },
+   "spam": {
+    "n": 27,
+    "danger": 13,
+    "none": 5
+   },
+   "others": {
+    "n": 124,
+    "danger": 31,
+    "none": 45
+   },
+   "telecom": {
+    "n": 98,
+    "danger": 28,
+    "none": 9
+   },
+   "delivery": {
+    "n": 4,
+    "danger": 2,
+    "none": 1
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 20,
+    "danger": 6,
+    "none": 5
+   }
+  }
+ },
+ "dev/nolink": {
+  "n": 945,
+  "danger": 710,
+  "careful": 137,
+  "none": 98,
+  "dangerRate": 0.7513227513227513,
+  "noneRate": 0.1037037037037037,
+  "byType": {
+   "banking": {
+    "n": 670,
+    "danger": 569,
+    "none": 29
+   },
+   "spam": {
+    "n": 27,
+    "danger": 12,
+    "none": 5
+   },
+   "others": {
+    "n": 124,
+    "danger": 46,
+    "none": 47
+   },
+   "telecom": {
+    "n": 98,
+    "danger": 70,
+    "none": 8
+   },
+   "delivery": {
+    "n": 4,
+    "danger": 2,
+    "none": 1
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 20,
+    "danger": 11,
+    "none": 6
+   }
+  }
+ },
+ "dev/main_readable": {
+  "n": 925,
+  "danger": 735,
+  "careful": 123,
+  "none": 67,
+  "dangerRate": 0.7945945945945946,
+  "noneRate": 0.07243243243243243,
+  "byType": {
+   "banking": {
+    "n": 665,
+    "danger": 584,
+    "none": 22
+   },
+   "spam": {
+    "n": 27,
+    "danger": 14,
+    "none": 4
+   },
+   "others": {
+    "n": 110,
+    "danger": 50,
+    "none": 29
+   },
+   "telecom": {
+    "n": 98,
+    "danger": 73,
+    "none": 5
+   },
+   "delivery": {
+    "n": 4,
+    "danger": 3,
+    "none": 1
+   },
+   "wrong number": {
+    "n": 1,
+    "danger": 0,
+    "none": 1
+   },
+   "government": {
+    "n": 20,
+    "danger": 11,
+    "none": 5
+   }
+  }
+ },
+ "test/main": {
+  "n": 1331,
+  "danger": 945,
+  "careful": 206,
+  "none": 180,
+  "dangerRate": 0.709992486851991,
+  "noneRate": 0.135236664162284,
+  "byType": {
+   "spam": {
+    "n": 23,
+    "danger": 3,
+    "none": 12
+   },
+   "telecom": {
+    "n": 159,
+    "danger": 115,
+    "none": 16
+   },
+   "banking": {
+    "n": 807,
+    "danger": 650,
+    "none": 68
+   },
+   "others": {
+    "n": 283,
+    "danger": 141,
+    "none": 72
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 46,
+    "danger": 30,
+    "none": 7
+   },
+   "delivery": {
+    "n": 11,
+    "danger": 6,
+    "none": 3
+   }
+  }
+ },
+ "test/tollfree": {
+  "n": 1331,
+  "danger": 767,
+  "careful": 377,
+  "none": 187,
+  "dangerRate": 0.5762584522915102,
+  "noneRate": 0.14049586776859505,
+  "byType": {
+   "spam": {
+    "n": 23,
+    "danger": 3,
+    "none": 12
+   },
+   "telecom": {
+    "n": 159,
+    "danger": 55,
+    "none": 19
+   },
+   "banking": {
+    "n": 807,
+    "danger": 617,
+    "none": 68
+   },
+   "others": {
+    "n": 283,
+    "danger": 76,
+    "none": 74
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 46,
+    "danger": 11,
+    "none": 9
+   },
+   "delivery": {
+    "n": 11,
+    "danger": 5,
+    "none": 3
+   }
+  }
+ },
+ "test/nolink": {
+  "n": 1331,
+  "danger": 899,
+  "careful": 234,
+  "none": 198,
+  "dangerRate": 0.6754320060105184,
+  "noneRate": 0.1487603305785124,
+  "byType": {
+   "spam": {
+    "n": 23,
+    "danger": 2,
+    "none": 13
+   },
+   "telecom": {
+    "n": 159,
+    "danger": 109,
+    "none": 20
+   },
+   "banking": {
+    "n": 807,
+    "danger": 623,
+    "none": 76
+   },
+   "others": {
+    "n": 283,
+    "danger": 130,
+    "none": 74
+   },
+   "wrong number": {
+    "n": 2,
+    "danger": 0,
+    "none": 2
+   },
+   "government": {
+    "n": 46,
+    "danger": 30,
+    "none": 9
+   },
+   "delivery": {
+    "n": 11,
+    "danger": 5,
+    "none": 4
+   }
+  }
+ },
+ "test/main_readable": {
+  "n": 1293,
+  "danger": 945,
+  "careful": 204,
+  "none": 144,
+  "dangerRate": 0.7308584686774942,
+  "noneRate": 0.11136890951276102,
+  "byType": {
+   "spam": {
+    "n": 20,
+    "danger": 3,
+    "none": 9
+   },
+   "telecom": {
+    "n": 157,
+    "danger": 115,
+    "none": 15
+   },
+   "banking": {
+    "n": 797,
+    "danger": 650,
+    "none": 59
+   },
+   "others": {
+    "n": 262,
+    "danger": 141,
+    "none": 51
+   },
+   "government": {
+    "n": 46,
+    "danger": 30,
+    "none": 7
+   },
+   "delivery": {
+    "n": 11,
+    "danger": 6,
+    "none": 3
+   }
+  }
+ },
+ "world/main": {
+  "n": 13323,
+  "danger": 3405,
+  "careful": 2957,
+  "none": 6961,
+  "dangerRate": 0.25557306912857464,
+  "noneRate": 0.5224799219395031,
+  "byType": {
+   "wrong number": {
+    "n": 220,
+    "danger": 0,
+    "none": 218
+   },
+   "banking": {
+    "n": 4976,
+    "danger": 1913,
+    "none": 1825
+   },
+   "others": {
+    "n": 3317,
+    "danger": 548,
+    "none": 2238
+   },
+   "delivery": {
+    "n": 1222,
+    "danger": 260,
+    "none": 507
+   },
+   "hey mum/dad": {
+    "n": 55,
+    "danger": 1,
+    "none": 45
+   },
+   "spam": {
+    "n": 1130,
+    "danger": 230,
+    "none": 752
+   },
+   "government": {
+    "n": 1270,
+    "danger": 241,
+    "none": 739
+   },
+   "telecom": {
+    "n": 1132,
+    "danger": 212,
+    "none": 636
+   }
+  }
+ },
+ "world/tollfree": {
+  "n": 13323,
+  "danger": 2946,
+  "careful": 3353,
+  "none": 7024,
+  "dangerRate": 0.22112136906102228,
+  "noneRate": 0.5272085866546573,
+  "byType": {
+   "wrong number": {
+    "n": 220,
+    "danger": 0,
+    "none": 218
+   },
+   "banking": {
+    "n": 4976,
+    "danger": 1683,
+    "none": 1851
+   },
+   "others": {
+    "n": 3317,
+    "danger": 426,
+    "none": 2255
+   },
+   "delivery": {
+    "n": 1222,
+    "danger": 252,
+    "none": 509
+   },
+   "hey mum/dad": {
+    "n": 55,
+    "danger": 0,
+    "none": 51
+   },
+   "spam": {
+    "n": 1130,
+    "danger": 215,
+    "none": 757
+   },
+   "government": {
+    "n": 1270,
+    "danger": 221,
+    "none": 742
+   },
+   "telecom": {
+    "n": 1132,
+    "danger": 149,
+    "none": 640
+   }
+  }
+ },
+ "world/nolink": {
+  "n": 13323,
+  "danger": 2771,
+  "careful": 1867,
+  "none": 8685,
+  "dangerRate": 0.20798618929670495,
+  "noneRate": 0.6518802071605494,
+  "byType": {
+   "wrong number": {
+    "n": 220,
+    "danger": 0,
+    "none": 219
+   },
+   "banking": {
+    "n": 4976,
+    "danger": 1676,
+    "none": 2492
+   },
+   "others": {
+    "n": 3317,
+    "danger": 417,
+    "none": 2489
+   },
+   "delivery": {
+    "n": 1222,
+    "danger": 189,
+    "none": 869
+   },
+   "hey mum/dad": {
+    "n": 55,
+    "danger": 1,
+    "none": 46
+   },
+   "spam": {
+    "n": 1130,
+    "danger": 131,
+    "none": 833
+   },
+   "government": {
+    "n": 1270,
+    "danger": 183,
+    "none": 912
+   },
+   "telecom": {
+    "n": 1132,
+    "danger": 174,
+    "none": 824
+   }
+  }
+ },
+ "world/main_readable": {
+  "n": 12917,
+  "danger": 3404,
+  "careful": 2932,
+  "none": 6581,
+  "dangerRate": 0.2635286831307579,
+  "noneRate": 0.5094836262290006,
+  "byType": {
+   "wrong number": {
+    "n": 187,
+    "danger": 0,
+    "none": 185
+   },
+   "others": {
+    "n": 3096,
+    "danger": 547,
+    "none": 2024
+   },
+   "delivery": {
+    "n": 1195,
+    "danger": 260,
+    "none": 490
+   },
+   "hey mum/dad": {
+    "n": 55,
+    "danger": 1,
+    "none": 45
+   },
+   "banking": {
+    "n": 4929,
+    "danger": 1913,
+    "none": 1786
+   },
+   "spam": {
+    "n": 1073,
+    "danger": 230,
+    "none": 695
+   },
+   "government": {
+    "n": 1252,
+    "danger": 241,
+    "none": 722
+   },
+   "telecom": {
+    "n": 1129,
+    "danger": 212,
+    "none": 633
+   }
+  }
+ },
+ "uci_ham": {
+  "n": 4827,
+  "danger": 1,
+  "careful": 6,
+  "none": 4820,
+  "dangerRate": 0.00020716801325875285,
+  "noneRate": 0.9985498239071887,
+  "byType": {}
+ },
+ "bank_legit": {
+  "n": 250,
+  "danger": 2,
+  "careful": 1,
+  "none": 247,
+  "dangerRate": 0.008,
+  "noneRate": 0.988,
+  "byType": {}
+ },
+ "bank_legit_with_sender": {
+  "n": 250,
+  "danger": 3,
+  "careful": 1,
+  "none": 246
+ }
+}

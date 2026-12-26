@@ -13,6 +13,19 @@ Two more design choices a reviewer may not expect:
 - **It is built around the coercion sequence, not keywords.** Categories double as *stages* of a digital-arrest call (authority impersonation → false accusation → isolation → money). The streaming assessor reports an **earliness** metric: per the repo's benchmark it raises the alarm at the call's halfway point on average, and at or before the money stage in all 12 benchmark scams.
 - **Silence is a feature.** An always-on guardian that interrupts normal calls gets muted. In ambient mode it stays silent unless a call is a confident, structured scam. `tests/eval_policy.py` reports it interrupting 0.02% of 4,827 real legitimate messages, against 9.47% for a naive "warn on anything unsure" policy (needs the public UCI SMS set: `python tests/realworld/fetch.py`).
 
+## New: "is this message a scam?" on your phone, tested on real Indian scam texts
+
+Paste or share an SMS or WhatsApp message into `docs/check.html`. It says DANGER, BE CAREFUL or "no known pattern", and gives the steps to take (1930, Chakshu, what not to click), in English, Hindi or Marathi. It runs offline in the browser; the message never leaves the phone.
+
+It looks for a rule the real institution keeps that the scam must break. For example, banks do not text a threat to block your account and then ask you to fix it through a link or a number they send. It undoes the disguises scammers use first (`Y0N0`, `S.B.I`, `dis-connected`, Cyrillic letters, `hxxps://x[.]y`).
+
+On 1,331 real scam texts reported from Indian networks (IMC 2025), held out until the rules were frozen, it marks **71.0% DANGER**. The previous message model marked **0.5%** of the same texts HIGH_RISK and showed "no scam pattern" on 32%. It marks DANGER on 1 of 4,827 everyday texts. Outside India it is much weaker: 25.6% DANGER on 13,323 English reports. 2 of 6 pre-registered predictions held. Method, misses and limits: [docs/MESSAGES.md](docs/MESSAGES.md).
+
+```bash
+npm run demo       # then http://localhost:8090/check.html
+node docs/smish.mjs --sender=+919812345678 "Dear SBI user your YONO account will be blocked today, update PAN: http://sbi-kyc.top"
+```
+
 ## New: the investment-scam guard (rupees saved, on 29 real Indian cases)
 
 Investment and trading scams are about three quarters of India's Rs 22,495 crore cyber-fraud loss in 2025. Digital arrest is under a tenth. They run for weeks in friendly WhatsApp groups, where a chat classifier has little to catch. So `shield/invest.py` checks the **payment** against rules a fake scheme cannot follow:

@@ -1,0 +1,12 @@
+{
+  "name": "DhvaniShield: is this message a scam?",
+  "short_name": "Scam check",
+  "description": "Paste or share an SMS or WhatsApp message to see if it is a scam and what to do now. Works offline.",
+  "start_url": "check.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#123a5e",
+  "icons": [{ "src": "check-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "share_target": { "action": "check.html", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } }
+}

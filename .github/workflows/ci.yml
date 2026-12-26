@@ -36,3 +36,21 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tests/run_all.py
+
+  message-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Message check unit tests (browser page logic)
+        run: npm test
+      - name: Re-score real scam reports (public data, fetched at run time)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node bench/fetch_smish.mjs
+          curl -sSfL -o tests/realworld/sms.tsv https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv
+          node bench/smish_eval.mjs all --json /tmp/smish.json
+          node -e "const a=require('/tmp/smish.json'),b=require('./results/smish.json');for(const k of Object.keys(b)){if(a[k].danger!==b[k].danger||a[k].none!==b[k].none){console.error('changed',k,a[k],b[k]);process.exit(1)}};console.log('results/smish.json reproduced')"

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this message a scam? DhvaniShield</title>
+<meta name="description" content="Paste an SMS or WhatsApp message. Find out if it is a scam and what to do now. Works offline; the message never leaves your phone.">
+<meta name="theme-color" content="#123a5e">
+<link rel="manifest" href="check.webmanifest">
+<style>
+  :root { --ink:#14202b; --muted:#56636f; --line:#d5dde5; --bg:#f4f7fa; --card:#fff; --blue:#123a5e; --danger:#b3261e; --danger-bg:#fdecea; --care:#8a5a00; --care-bg:#fff4dc; --none:#2f5f3a; --none-bg:#e9f5ec; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8eef4; --muted:#a9b6c2; --line:#33414e; --bg:#0f161d; --card:#17212b; --blue:#8cc2f2; --danger:#ff8a80; --danger-bg:#3a1a18; --care:#ffd27a; --care-bg:#33290f; --none:#9fd7aa; --none-bg:#16301d; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.5 system-ui, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:720px; margin:0 auto; padding:16px 16px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:1.45rem; margin:8px 0; color:var(--blue); }
+  .langs { display:flex; gap:6px; }
+  .langs button { font:inherit; font-size:.95rem; padding:6px 12px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; cursor:pointer; }
+  .langs button[aria-pressed="true"] { background:var(--blue); color:var(--card); border-color:var(--blue); }
+  p.lead { margin:4px 0 14px; color:var(--muted); }
+  label { font-weight:600; display:block; margin:12px 0 6px; }
+  textarea, input[type=text] { width:100%; font:inherit; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); }
+  textarea { min-height:150px; resize:vertical; }
+  textarea:focus, input:focus, button:focus-visible { outline:3px solid #4a90d9; outline-offset:1px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .row > * { flex:1 1 200px; }
+  .chan { display:flex; gap:14px; flex-wrap:wrap; margin-top:4px; }
+  .chan label { font-weight:400; margin:0; display:flex; gap:6px; align-items:center; }
+  .actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .btn { font:inherit; font-weight:700; padding:12px 22px; border-radius:12px; border:0; background:var(--blue); color:var(--card); cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--blue); border:1.5px solid var(--line); font-weight:600; }
+  .samples { margin-top:10px; font-size:.95rem; color:var(--muted); }
+  .samples button { font:inherit; font-size:.92rem; background:none; border:0; color:var(--blue); text-decoration:underline; cursor:pointer; padding:2px 4px; }
+  #result { margin-top:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .verdict { border-left:8px solid; }
+  .verdict.danger { border-color:var(--danger); background:var(--danger-bg); }
+  .verdict.careful { border-color:var(--care); background:var(--care-bg); }
+  .verdict.none { border-color:var(--none); background:var(--none-bg); }
+  .verdict h2 { margin:0 0 4px; font-size:1.35rem; }
+  .danger h2 { color:var(--danger); } .careful h2 { color:var(--care); } .none h2 { color:var(--none); }
+  .verdict .icon { font-size:1.6rem; margin-right:6px; }
+  h3 { font-size:1.05rem; margin:18px 0 6px; }
+  ol, ul { margin:0; padding-left:22px; } li { margin:6px 0; }
+  .links { font-size:.92rem; color:var(--muted); margin-top:10px; word-break:break-all; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .tools .btn { font-size:.95rem; padding:9px 14px; }
+  .multi { font-size:.95rem; color:var(--muted); margin-top:8px; }
+  footer { margin-top:30px; font-size:.9rem; color:var(--muted); }
+  footer a { color:var(--blue); }
+  .help { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:18px; font-size:.95rem; }
+  .sr { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-t="h1">Is this message a scam?</h1>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="hi" aria-pressed="false">हिन्दी</button>
+      <button data-lang="mr" aria-pressed="false">मराठी</button>
+    </div>
+  </header>
+  <p class="lead" data-t="lead">Paste an SMS or WhatsApp message. You will see whether it is a known scam pattern and what to do now. It works offline, and the message never leaves your phone.</p>
+
+  <form id="f" autocomplete="off">
+    <label for="msg" data-t="msgLabel">The message</label>
+    <textarea id="msg" required data-tp="msgPh" placeholder="Long-press the message, copy, and paste it here"></textarea>
+    <div class="row">
+      <div>
+        <label for="sender" data-t="senderLabel">Who sent it? (optional)</label>
+        <input id="sender" type="text" data-tp="senderPh" placeholder="e.g. VM-SBIINB-S or +91 98765 43210">
+      </div>
+      <div>
+        <span class="sr" id="chanLabel" data-t="chan">Where did it come from?</span>
+        <div class="chan" role="radiogroup" aria-labelledby="chanLabel">
+          <label><input type="radio" name="chan" value="sms" checked> <span data-t="sms">SMS</span></label>
+          <label><input type="radio" name="chan" value="whatsapp"> <span>WhatsApp</span></label>
+          <label><input type="radio" name="chan" value=""> <span data-t="other">Other</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" data-t="check">Check it</button>
+      <button class="btn ghost" type="button" id="clear" data-t="clear">Clear</button>
+    </div>
+    <div class="samples"><span data-t="try">Try an example:</span>
+      <button type="button" data-sample="0" data-t="s0">fake SBI KYC</button>
+      <button type="button" data-sample="1" data-t="s1">electricity cut</button>
+      <button type="button" data-sample="2" data-t="s2">real bank alert</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <div class="help" data-t="help" data-html>Lost money or shared your OTP? Call <b>1930</b> right away (national cyber-fraud helpline), then your bank. Report online at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>. Report scam messages at <a href="https://sancharsaathi.gov.in" rel="noopener">sancharsaathi.gov.in</a> (Chakshu).</div>
+
+  <footer>
+    <p data-t="foot1">This check never says a message is safe. Scammers change their words, so "no known pattern" only means it does not match a known trick.</p>
+    <p data-t="foot2" data-html>Tested on 1,331 real scam texts reported from Indian phone networks that were held out while the rules were written: 71% marked DANGER. <a href="https://github.com/Siddhantdamre/dhvanishield/blob/main/docs/MESSAGES.md">How it was tested</a></p>
+  </footer>
+</main>
+
+<script type="module">
+import { assess } from './smish.mjs';
+
+const UI = {
+  en: { h1: 'Is this message a scam?', lead: 'Paste an SMS or WhatsApp message. You will see whether it is a known scam pattern and what to do now. It works offline, and the message never leaves your phone.', msgLabel: 'The message', msgPh: 'Long-press the message, copy, and paste it here', senderLabel: 'Who sent it? (optional)', senderPh: 'e.g. VM-SBIINB-S or +91 98765 43210', sms: 'SMS', other: 'Other', chan: 'Where did it come from?', check: 'Check it', clear: 'Clear', try: 'Try an example:', s0: 'fake SBI KYC', s1: 'electricity cut', s2: 'real bank alert', todo: 'What to do now', why: 'Why', linksFound: 'Links in the message', several: 'You pasted {n} messages; the most worrying one is shown.', read: 'Read aloud', share: 'Warn family', copied: 'Copied. Paste it to your family group.', help: 'Lost money or shared your OTP? Call <b>1930</b> right away (national cyber-fraud helpline), then your bank. Report online at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>. Report scam messages at <a href="https://sancharsaathi.gov.in" rel="noopener">sancharsaathi.gov.in</a> (Chakshu).', foot1: 'This check never says a message is safe. Scammers change their words, so "no known pattern" only means it does not match a known trick.', foot2: 'Tested on 1,331 real scam texts reported from Indian phone networks that were held out while the rules were written: 71% marked DANGER. <a href="https://github.com/Siddhantdamre/dhvanishield/blob/main/docs/MESSAGES.md">How it was tested</a>', warnText: 'Scam warning: if you get a message like this, do not click or call. "{msg}"' },
+  hi: { h1: 'क्या यह संदेश धोखाधड़ी है?', lead: 'SMS या WhatsApp संदेश यहाँ चिपकाएँ। आपको पता चलेगा कि यह ज्ञात धोखाधड़ी का तरीका है या नहीं, और अब क्या करना है। यह बिना इंटरनेट भी चलता है; संदेश आपके फोन से बाहर नहीं जाता।', msgLabel: 'संदेश', msgPh: 'संदेश को दबाकर रखें, कॉपी करें और यहाँ चिपकाएँ', senderLabel: 'किसने भेजा? (वैकल्पिक)', senderPh: 'जैसे VM-SBIINB-S या +91 98765 43210', sms: 'SMS', other: 'अन्य', chan: 'यह कहाँ से आया?', check: 'जाँचें', clear: 'साफ़ करें', try: 'उदाहरण देखें:', s0: 'नकली SBI KYC', s1: 'बिजली कटौती', s2: 'असली बैंक संदेश', todo: 'अब क्या करें', why: 'क्यों', linksFound: 'संदेश में लिंक', several: 'आपने {n} संदेश चिपकाए; सबसे चिंताजनक दिखाया गया है।', read: 'सुनें', share: 'परिवार को सावधान करें', copied: 'कॉपी हो गया। परिवार के ग्रुप में चिपकाएँ।', help: 'पैसे गए या OTP बता दिया? तुरंत <b>1930</b> (राष्ट्रीय साइबर धोखाधड़ी हेल्पलाइन) पर कॉल करें, फिर अपने बैंक को। ऑनलाइन शिकायत: <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>। धोखाधड़ी संदेश की शिकायत: <a href="https://sancharsaathi.gov.in" rel="noopener">sancharsaathi.gov.in</a> (चक्षु)।', foot1: 'यह जाँच कभी नहीं कहती कि संदेश सुरक्षित है। ठग शब्द बदलते रहते हैं, इसलिए "कोई ज्ञात पैटर्न नहीं" का मतलब सिर्फ़ इतना है कि यह किसी ज्ञात चाल से मेल नहीं खाता।', foot2: 'भारतीय नेटवर्क से रिपोर्ट किए गए 1,331 असली धोखाधड़ी संदेशों पर जाँचा गया, जिन्हें नियम लिखते समय अलग रखा गया था: 71% पर खतरा। <a href="https://github.com/Siddhantdamre/dhvanishield/blob/main/docs/MESSAGES.md">कैसे जाँचा गया</a>', warnText: 'धोखाधड़ी चेतावनी: ऐसा संदेश आए तो लिंक न खोलें, कॉल न करें। "{msg}"' },
+  mr: { h1: 'हा संदेश फसवणूक आहे का?', lead: 'SMS किंवा WhatsApp संदेश इथे चिकटवा. ही ओळखीची फसवणूक पद्धत आहे का आणि आता काय करायचे ते दिसेल. हे इंटरनेटशिवायही चालते; संदेश तुमच्या फोनबाहेर जात नाही.', msgLabel: 'संदेश', msgPh: 'संदेश दाबून धरा, कॉपी करा आणि इथे चिकटवा', senderLabel: 'कोणी पाठवला? (ऐच्छिक)', senderPh: 'उदा. VM-SBIINB-S किंवा +91 98765 43210', sms: 'SMS', other: 'इतर', chan: 'हा कुठून आला?', check: 'तपासा', clear: 'पुसा', try: 'उदाहरण पाहा:', s0: 'बनावट SBI KYC', s1: 'वीज खंडित', s2: 'खरा बँक संदेश', todo: 'आता काय करावे', why: 'का', linksFound: 'संदेशातील लिंक', several: 'तुम्ही {n} संदेश चिकटवले; सर्वात काळजीचा दाखवला आहे.', read: 'ऐका', share: 'कुटुंबाला सावध करा', copied: 'कॉपी झाले. कुटुंबाच्या ग्रुपमध्ये चिकटवा.', help: 'पैसे गेले किंवा OTP सांगितला? लगेच <b>1930</b> (राष्ट्रीय सायबर फसवणूक हेल्पलाइन) वर कॉल करा, मग तुमच्या बँकेला. ऑनलाइन तक्रार: <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>. फसवणुकीच्या संदेशाची तक्रार: <a href="https://sancharsaathi.gov.in" rel="noopener">sancharsaathi.gov.in</a> (चक्षु).', foot1: 'ही तपासणी कधीही संदेश सुरक्षित आहे असे म्हणत नाही. फसवणारे शब्द बदलतात, म्हणून "ओळखीची पद्धत नाही" याचा अर्थ फक्त एवढाच की तो ओळखीच्या युक्तीशी जुळत नाही.', foot2: 'भारतीय नेटवर्कवरून नोंदवलेल्या 1,331 खऱ्या फसवणूक संदेशांवर तपासले, जे नियम लिहिताना वेगळे ठेवले होते: 71% वर धोका. <a href="https://github.com/Siddhantdamre/dhvanishield/blob/main/docs/MESSAGES.md">कसे तपासले</a>', warnText: 'फसवणूक इशारा: असा संदेश आल्यास लिंक उघडू नका, कॉल करू नका. "{msg}"' },
+};
+const SAMPLES = [
+  { text: 'Dear SBI User your Y0N0 Account will be BLOCKED today due to incomplete KYC. Click the link to update your PAN card hxxps://sbi-yono-kyc[.]top/update', sender: '+91 81234 56789', chan: 'sms' },
+  { text: 'प्रिय उपभोक्ता, आपकी बिजली आज रात 9.30 बजे काट दी जाएगी क्योंकि पिछले महीने का बिल अपडेट नहीं हुआ। कृपया तुरंत बिजली अधिकारी 9876543210 से संपर्क करें।', sender: '', chan: 'sms' },
+  { text: 'Rs.1,250.00 debited from A/c XX4321 on 26-12-26 to VPA grocer@okicici. Not you? Call 18002586161 or SMS BLOCK to 9215676766.', sender: 'VM-HDFCBK-S', chan: 'sms' },
+];
+
+let lang = localStorage.getItem('ds-lang') || (navigator.language || '').slice(0, 2);
+if (!UI[lang]) lang = 'en';
+let last = null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-t]')) {
+    const v = UI[lang][el.dataset.t];
+    if (v == null) continue;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  }
+  for (const el of document.querySelectorAll('[data-tp]')) el.placeholder = UI[lang][el.dataset.tp];
+  for (const b of document.querySelectorAll('.langs button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  if (last) render(last);
+}
+
+function render(r) {
+  const icon = { danger: '⛔', careful: '⚠️', none: 'ℹ️' }[r.level];
+  const steps = r.steps.map((s) => `<li>${esc(s[lang])}</li>`).join('');
+  const why = r.why.length ? `<h3>${UI[lang].why}</h3><ul>${r.why.map((w) => `<li>${esc(w[lang])}</li>`).join('')}</ul>` : '';
+  const links = r.links.length ? `<div class="links">${UI[lang].linksFound}: ${r.links.map((l) => `<code>${esc(l.host)}</code>`).join(', ')}</div>` : '';
+  const multi = r.messages > 1 ? `<div class="multi">${UI[lang].several.replace('{n}', r.messages)}</div>` : '';
+  $('#result').innerHTML = `
+    <div class="card verdict ${r.level}">
+      <h2><span class="icon" aria-hidden="true">${icon}</span>${esc(r.title[lang])}</h2>
+      ${multi}
+      <h3>${UI[lang].todo}</h3><ol>${steps}</ol>
+      ${why}${links}
+      <div class="tools">
+        <button class="btn ghost" type="button" id="speak">🔊 ${UI[lang].read}</button>
+        ${r.level !== 'none' ? `<button class="btn ghost" type="button" id="warn">📣 ${UI[lang].share}</button>` : ''}
+      </div>
+    </div>`;
+  $('#speak').onclick = () => speak(r);
+  const w = $('#warn'); if (w) w.onclick = () => warnFamily();
+}
+
+function speak(r) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const text = [r.title[lang], ...r.steps.map((s) => s[lang])].join('. ');
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[lang];
+  const v = speechSynthesis.getVoices().find((x) => x.lang?.toLowerCase().startsWith(u.lang.toLowerCase().slice(0, 2)));
+  if (v) u.voice = v;
+  u.rate = 0.92;
+  speechSynthesis.speak(u);
+}
+
+async function warnFamily() {
+  const msg = $('#msg').value.trim().replace(/\s+/g, ' ').slice(0, 220);
+  const text = UI[lang].warnText.replace('{msg}', msg);
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch { /* cancelled */ }
+  try { await navigator.clipboard.writeText(text); alert(UI[lang].copied); } catch { prompt('', text); }
+}
+
+function run() {
+  const text = $('#msg').value;
+  if (!text.trim()) return;
+  const chan = document.querySelector('input[name=chan]:checked').value;
+  last = assess(text, { sender: $('#sender').value, channel: chan });
+  render(last);
+  $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+$('#clear').onclick = () => { $('#msg').value = ''; $('#sender').value = ''; $('#result').innerHTML = ''; last = null; $('#msg').focus(); };
+for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => {
+  const s = SAMPLES[+b.dataset.sample];
+  $('#msg').value = s.text; $('#sender').value = s.sender;
+  document.querySelector(`input[name=chan][value="${s.chan}"]`).checked = true;
+  run();
+};
+for (const b of document.querySelectorAll('.langs button')) b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('ds-lang', lang); applyLang(); };
+
+// Shared from another app (installed as an app: Share -> DhvaniShield), or a link with ?text=
+const q = new URLSearchParams(location.search);
+const shared = [q.get('title'), q.get('text'), q.get('url')].filter(Boolean).join('\n');
+if (shared) { $('#msg').value = shared; if (q.get('sender')) $('#sender').value = q.get('sender'); history.replaceState(null, '', location.pathname); }
+applyLang();
+if (shared) run();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('check-sw.js').catch(() => {});
+</script>
+</body>
+</html>
