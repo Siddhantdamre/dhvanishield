@@ -13,3 +13,7 @@ tests/realworld/sms.tsv
 data/labeled_examples.jsonl
 # cached real-data-trained message model (rebuilt from the SMS corpus)
 models/
+
+# message-check evaluation data (fetch with: node bench/fetch_smish.mjs)
+tests/realworld/imc25.csv
+tests/realworld/bank_legit.json

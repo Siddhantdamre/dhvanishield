@@ -1,0 +1,12 @@
+{
+  "name": "dhvanishield-message-check",
+  "private": true,
+  "type": "module",
+  "description": "Browser message check: is this SMS or WhatsApp a scam, and what to do now",
+  "scripts": {
+    "test": "node --test docs/smish.test.mjs",
+    "fetch": "node bench/fetch_smish.mjs",
+    "eval": "node bench/smish_eval.mjs",
+    "demo": "node bench/serve.mjs"
+  }
+}
